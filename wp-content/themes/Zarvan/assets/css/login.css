@@ -1,0 +1,221 @@
+/* Zarvan Login Page Styles */
+
+:root {
+    --primary-color: #000000;
+    --secondary-color: #ffffff;
+    --border-color: #e5e7eb;
+    --focus-ring: 2px solid #000000;
+}
+
+.login-page {
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.login-logo {
+    font-size: 2.25rem;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    text-transform: lowercase;
+    color: #000000;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 8px;
+    font-family: 'Arimo', sans-serif;
+}
+
+.login-subtitle {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin-top: 8px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #1f2937;
+    letter-spacing: 0.05em;
+}
+
+.form-input {
+    padding: 12px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #000000;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+.form-input::placeholder {
+    color: #d1d5db;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-checkbox {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #000000;
+}
+
+.checkbox-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    cursor: pointer;
+}
+
+.submit-button {
+    padding: 12px 16px;
+    background-color: #000000;
+    color: white;
+    font-weight: 700;
+    font-size: 0.875rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.2s ease;
+}
+
+.submit-button:hover {
+    background-color: #1f2937;
+}
+
+.submit-button:active {
+    transform: scale(0.98);
+}
+
+.login-links {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+}
+
+.login-link {
+    font-size: 0.875rem;
+    color: #6b7280;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.login-link:hover {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.login-link-strong {
+    font-weight: 700;
+    color: #000000;
+}
+
+.error-message {
+    padding: 16px;
+    background-color: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #7f1d1d;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    margin-bottom: 16px;
+}
+
+.info-box {
+    margin-top: 32px;
+    padding: 16px;
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+}
+
+.info-box-text {
+    font-size: 0.75rem;
+    color: #1e40af;
+}
+
+.info-box-strong {
+    font-weight: 700;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+    .login-container {
+        padding: 24px;
+        margin: 16px;
+    }
+
+    .login-logo {
+        font-size: 2rem;
+    }
+
+    .form-input,
+    .submit-button {
+        padding: 10px 12px;
+        font-size: 16px; /* Prevents iOS zoom on input focus */
+    }
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-page-container {
+    animation: fadeInDown 0.3s ease-out;
+}
+
+/* Print Styles */
+@media print {
+    .login-page {
+        display: none;
+    }
+}

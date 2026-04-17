@@ -1,0 +1,260 @@
+2026-04-15T15:56:21+00:00 WARNING Product feed scheduling failed: Integration not configured. : {"flow_name":"product_feed","flow_step":"schedule_feed_generation"}
+2026-04-15T15:56:21+00:00 WARNING Language override feed scheduling failed: Integration not configured. : {"flow_name":"language_override_feed","flow_step":"schedule_feed_generation"}
+2026-04-15T15:56:21+00:00 ERROR Error persisting error logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T15:56:21+00:00 NOTICE Unable to detect valid feed configuration: No catalog ID
+2026-04-15T15:56:21+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T15:56:21+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(226): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(107): WooCommerce\Facebook\ProductSets\ProductSetSync->sync_all_wc_product_categories()
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->sync_all_product_sets()
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters(NULL, Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(570): WP_Hook->do_action(Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-content/plugins/woocommerce/packages/action-scheduler/classes/actions/ActionScheduler_Action.php(86): do_action_ref_array('facebook_for_wo...', Array)
+#7 /opt/lampp/htdocs/Zarvan/wp-content/plugins/woocommerce/packages/action-scheduler/classes/abstracts/ActionScheduler_Abstract_QueueRunner.php(103): ActionScheduler_Action->execute()
+#8 /opt/lampp/htdocs/Zarvan/wp-content/plugins/woocommerce/packages/action-scheduler/classes/ActionScheduler_QueueRunner.php(188): ActionScheduler_Abstract_QueueRunner->process_action(30, 'WP Cron')
+#9 /opt/lampp/htdocs/Zarvan/wp-content/plugins/woocommerce/packages/action-scheduler/classes/ActionScheduler_QueueRunner.php(158): ActionScheduler_QueueRunner->do_batch(25, 'WP Cron')
+#10 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): ActionScheduler_QueueRunner->run('WP Cron')
+#11 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#12 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(570): WP_Hook->do_action(Array)
+#13 /opt/lampp/htdocs/Zarvan/wp-cron.php(191): do_action_ref_array('action_schedule...', Array)
+#14 {main}
+2026-04-15T15:56:21+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:02:08+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:02:55+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T16:02:55+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(65): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->on_create_or_update_product_wc_category_callback(16, 16, Array)
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/taxonomy.php(2697): do_action('create_product_...', 16, 16, Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-admin/includes/ajax-actions.php(623): wp_insert_term('Shirts', 'product_cat', Array)
+#7 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): _wp_ajax_add_hierarchical_term('')
+#8 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#9 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#10 /opt/lampp/htdocs/Zarvan/wp-admin/admin-ajax.php(192): do_action('wp_ajax_add-pro...')
+#11 {main}
+2026-04-15T16:03:16+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T16:03:16+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(65): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->on_create_or_update_product_wc_category_callback(17, 17, Array)
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/taxonomy.php(2697): do_action('create_product_...', 17, 17, Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-admin/includes/ajax-actions.php(623): wp_insert_term('Full Sleves', 'product_cat', Array)
+#7 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): _wp_ajax_add_hierarchical_term('')
+#8 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#9 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#10 /opt/lampp/htdocs/Zarvan/wp-admin/admin-ajax.php(192): do_action('wp_ajax_add-pro...')
+#11 {main}
+2026-04-15T16:04:11+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T16:04:11+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(65): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->on_create_or_update_product_wc_category_callback(18, 18, Array)
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/taxonomy.php(2697): do_action('create_product_...', 18, 18, Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-admin/includes/ajax-actions.php(623): wp_insert_term('Half sleves', 'product_cat', Array)
+#7 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): _wp_ajax_add_hierarchical_term('')
+#8 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#9 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#10 /opt/lampp/htdocs/Zarvan/wp-admin/admin-ajax.php(192): do_action('wp_ajax_add-pro...')
+#11 {main}
+2026-04-15T16:06:17+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:11:34+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:17:00+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:17:00+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:17:02+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:17:02+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:17:02+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:17:02+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:21:11+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:29:36+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:36:24+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:36:24+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:44:38+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:47:36+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:52:25+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T16:54:57+00:00 NOTICE There was an error trying sync products using the Catalog Batch API for job 478757d0d8fb1f51a15cf73bd53d9da1: Cannot create the API instance because the access token is missing.
+2026-04-15T16:56:08+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:01:22+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:04:34+00:00 NOTICE There was an error trying sync products using the Catalog Batch API for job 6e1c875eb6e45c617b1146c891d36d2c: Cannot create the API instance because the access token is missing.
+2026-04-15T17:06:28+00:00 NOTICE There was an error trying sync products using the Catalog Batch API for job 8948c6b05082fdbb9f5e797becc2a461: Cannot create the API instance because the access token is missing.
+2026-04-15T17:06:35+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:06:43+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:12:42+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:18:05+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:21:24+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:27:37+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:31:10+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:36:13+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:42:27+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:46:23+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:51:25+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T17:56:41+00:00 WARNING Product feed scheduling failed: Integration not configured. : {"flow_name":"product_feed","flow_step":"schedule_feed_generation"}
+2026-04-15T17:56:41+00:00 WARNING Language override feed scheduling failed: Integration not configured. : {"flow_name":"language_override_feed","flow_step":"schedule_feed_generation"}
+2026-04-15T17:56:41+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T18:02:25+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T18:08:31+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T18:11:20+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T18:18:32+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T18:22:35+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T18:27:11+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T18:31:25+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T18:32:28+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T18:32:28+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(65): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->on_create_or_update_product_wc_category_callback(17, 17, Array)
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters(NULL, Array)
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/taxonomy.php(3489): do_action('edited_product_...', 17, 17, Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-admin/edit-tags.php(183): wp_update_term(17, 'product_cat', Array)
+#7 {main}
+2026-04-15T18:32:41+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T18:32:41+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(65): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->on_create_or_update_product_wc_category_callback(17, 17, Array)
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters(NULL, Array)
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/taxonomy.php(3489): do_action('edited_product_...', 17, 17, Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-admin/edit-tags.php(183): wp_update_term(17, 'product_cat', Array)
+#7 {main}
+2026-04-15T18:33:28+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T18:33:28+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(65): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->on_create_or_update_product_wc_category_callback(18, 18, Array)
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters(NULL, Array)
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/taxonomy.php(3489): do_action('edited_product_...', 18, 18, Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-admin/edit-tags.php(183): wp_update_term(18, 'product_cat', Array)
+#7 {main}
+2026-04-15T18:36:14+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T18:42:33+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T18:46:38+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T18:52:31+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T18:55:40+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T18:55:40+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(65): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->on_create_or_update_product_wc_category_callback(19, 19, Array)
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/taxonomy.php(2697): do_action('create_product_...', 19, 19, Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-content/themes/Zarvan/functions.php(134): wp_insert_term('Oversized', 'product_cat', Array)
+#7 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): zarvan_create_default_categories('')
+#8 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters(NULL, Array)
+#9 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#10 /opt/lampp/htdocs/Zarvan/wp-settings.php(742): do_action('init')
+#11 /opt/lampp/htdocs/Zarvan/wp-config.php(102): require_once('/opt/lampp/htdo...')
+#12 /opt/lampp/htdocs/Zarvan/wp-load.php(50): require_once('/opt/lampp/htdo...')
+#13 /opt/lampp/htdocs/Zarvan/wp-blog-header.php(13): require_once('/opt/lampp/htdo...')
+#14 /opt/lampp/htdocs/Zarvan/index.php(17): require('/opt/lampp/htdo...')
+#15 {main}
+2026-04-15T18:55:40+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T18:55:40+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(65): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->on_create_or_update_product_wc_category_callback(20, 20, Array)
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/taxonomy.php(2697): do_action('create_product_...', 20, 20, Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-content/themes/Zarvan/functions.php(134): wp_insert_term('Polos', 'product_cat', Array)
+#7 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): zarvan_create_default_categories('')
+#8 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters(NULL, Array)
+#9 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#10 /opt/lampp/htdocs/Zarvan/wp-settings.php(742): do_action('init')
+#11 /opt/lampp/htdocs/Zarvan/wp-config.php(102): require_once('/opt/lampp/htdo...')
+#12 /opt/lampp/htdocs/Zarvan/wp-load.php(50): require_once('/opt/lampp/htdo...')
+#13 /opt/lampp/htdocs/Zarvan/wp-blog-header.php(13): require_once('/opt/lampp/htdo...')
+#14 /opt/lampp/htdocs/Zarvan/index.php(17): require('/opt/lampp/htdo...')
+#15 {main}
+2026-04-15T18:55:40+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T18:55:40+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(65): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->on_create_or_update_product_wc_category_callback(21, 21, Array)
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/taxonomy.php(2697): do_action('create_product_...', 21, 21, Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-content/themes/Zarvan/functions.php(134): wp_insert_term('Sandoz', 'product_cat', Array)
+#7 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): zarvan_create_default_categories('')
+#8 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters(NULL, Array)
+#9 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#10 /opt/lampp/htdocs/Zarvan/wp-settings.php(742): do_action('init')
+#11 /opt/lampp/htdocs/Zarvan/wp-config.php(102): require_once('/opt/lampp/htdo...')
+#12 /opt/lampp/htdocs/Zarvan/wp-load.php(50): require_once('/opt/lampp/htdo...')
+#13 /opt/lampp/htdocs/Zarvan/wp-blog-header.php(13): require_once('/opt/lampp/htdo...')
+#14 /opt/lampp/htdocs/Zarvan/index.php(17): require('/opt/lampp/htdo...')
+#15 {main}
+2026-04-15T18:55:40+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T18:55:40+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(65): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->on_create_or_update_product_wc_category_callback(22, 22, Array)
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/taxonomy.php(2697): do_action('create_product_...', 22, 22, Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-content/themes/Zarvan/functions.php(134): wp_insert_term('Customize', 'product_cat', Array)
+#7 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): zarvan_create_default_categories('')
+#8 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters(NULL, Array)
+#9 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#10 /opt/lampp/htdocs/Zarvan/wp-settings.php(742): do_action('init')
+#11 /opt/lampp/htdocs/Zarvan/wp-config.php(102): require_once('/opt/lampp/htdo...')
+#12 /opt/lampp/htdocs/Zarvan/wp-load.php(50): require_once('/opt/lampp/htdo...')
+#13 /opt/lampp/htdocs/Zarvan/wp-blog-header.php(13): require_once('/opt/lampp/htdo...')
+#14 /opt/lampp/htdocs/Zarvan/index.php(17): require('/opt/lampp/htdo...')
+#15 {main}
+2026-04-15T18:55:40+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T18:55:40+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(65): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->on_create_or_update_product_wc_category_callback(23, 23, Array)
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/taxonomy.php(2697): do_action('create_product_...', 23, 23, Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-content/themes/Zarvan/functions.php(134): wp_insert_term('Fragrances', 'product_cat', Array)
+#7 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): zarvan_create_default_categories('')
+#8 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters(NULL, Array)
+#9 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#10 /opt/lampp/htdocs/Zarvan/wp-settings.php(742): do_action('init')
+#11 /opt/lampp/htdocs/Zarvan/wp-config.php(102): require_once('/opt/lampp/htdo...')
+#12 /opt/lampp/htdocs/Zarvan/wp-load.php(50): require_once('/opt/lampp/htdo...')
+#13 /opt/lampp/htdocs/Zarvan/wp-blog-header.php(13): require_once('/opt/lampp/htdo...')
+#14 /opt/lampp/htdocs/Zarvan/index.php(17): require('/opt/lampp/htdo...')
+#15 {main}
+2026-04-15T18:56:19+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:01:54+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:07:32+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:11:58+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:16:11+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:21:14+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:26:19+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:31:45+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:34:10+00:00 NOTICE There was an error trying to get product set data in a catalog: Cannot create the API instance because the access token is missing.
+2026-04-15T19:34:10+00:00 ERROR ProductSetSync exception: exception_code : 0; exception_class : WooCommerce\Facebook\Framework\Api\Exception: exception_message : Cannot create the API instance because the access token is missing.; exception_trace : #0 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(139): WC_Facebookcommerce->get_api()
+#1 /opt/lampp/htdocs/Zarvan/wp-content/plugins/facebook-for-woocommerce/includes/ProductSets/ProductSetSync.php(65): WooCommerce\Facebook\ProductSets\ProductSetSync->get_fb_product_set_id(Object(WP_Term))
+#2 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): WooCommerce\Facebook\ProductSets\ProductSetSync->on_create_or_update_product_wc_category_callback(24, 24, Array)
+#3 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#4 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#5 /opt/lampp/htdocs/Zarvan/wp-includes/taxonomy.php(2697): do_action('create_product_...', 24, 24, Array)
+#6 /opt/lampp/htdocs/Zarvan/wp-admin/includes/ajax-actions.php(1103): wp_insert_term('New Arrivals', 'product_cat', Array)
+#7 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(341): wp_ajax_add_tag('')
+#8 /opt/lampp/htdocs/Zarvan/wp-includes/class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#9 /opt/lampp/htdocs/Zarvan/wp-includes/plugin.php(522): WP_Hook->do_action(Array)
+#10 /opt/lampp/htdocs/Zarvan/wp-admin/admin-ajax.php(192): do_action('wp_ajax_add-tag')
+#11 {main}
+2026-04-15T19:36:31+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:41:19+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:46:11+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:52:41+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:57:33+00:00 WARNING Product feed scheduling failed: Integration not configured. : {"flow_name":"product_feed","flow_step":"schedule_feed_generation"}
+2026-04-15T19:57:33+00:00 WARNING Language override feed scheduling failed: Integration not configured. : {"flow_name":"language_override_feed","flow_step":"schedule_feed_generation"}
+2026-04-15T19:57:33+00:00 ERROR Error persisting error logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T19:57:33+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T20:02:22+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T20:06:54+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T20:11:22+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T20:17:08+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T20:21:19+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T20:26:14+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T20:32:18+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T20:36:19+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T20:41:18+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T20:49:39+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T20:51:18+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T20:57:11+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
+2026-04-15T21:01:10+00:00 ERROR Error persisting Meta logs: Cannot create the API instance because the access token is missing. : []
