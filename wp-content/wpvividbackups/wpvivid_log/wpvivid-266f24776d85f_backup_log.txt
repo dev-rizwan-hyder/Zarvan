@@ -1,0 +1,37 @@
+Log created: 2026-04-21 20:31:32
+Type: backup
+[2026-04-21 20:31:34][notice]Start backing up.
+[2026-04-21 20:31:34][notice]server info fcgi:Off max execution time: 300 wp version:6.9.4 php version:8.2.12 db version:10.4.32 php ini:safe_mode: memory_limit:512M memory_get_usage:132.33 MB memory_get_peak_usage:133.07 MB extensions:PDO enabled curl enabled zlib enabled   is_multisite:0
+[2026-04-21 20:31:34][notice]Prepare to backup backup_themes files.
+[2026-04-21 20:31:34][notice]Compressing zip file:localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_themes.part001.zip index:421
+[2026-04-21 20:31:35][notice]Compressing zip file:localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_themes.part001.zip success. index:421 file size:15.31 MB
+[2026-04-21 20:31:35][notice]Backing up backup_themes completed.
+[2026-04-21 20:31:35][notice]Prepare to backup backup_plugin files.
+[2026-04-21 20:31:36][notice]Compressing zip file:localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_plugin.part001.zip index:19197
+[2026-04-21 20:31:55][notice]Compressing zip file:localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_plugin.part001.zip success. index:19197 file size:59.76 MB
+[2026-04-21 20:31:57][notice]Backing up backup_plugin completed.
+[2026-04-21 20:31:57][notice]Prepare to backup backup_uploads files.
+[2026-04-21 20:31:57][notice]Compressing zip file:localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_uploads.part001.zip index:88
+[2026-04-21 20:31:59][notice]Compressing zip file:localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_uploads.part001.zip success. index:88 file size:39.39 MB
+[2026-04-21 20:31:59][notice]Backing up backup_uploads completed.
+[2026-04-21 20:32:00][notice]Prepare to backup backup_content files.
+[2026-04-21 20:32:00][notice]Compressing zip file:localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_content.part001.zip index:7
+[2026-04-21 20:32:00][notice]Compressing zip file:localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_content.part001.zip success. index:7 file size:3.99 KB
+[2026-04-21 20:32:00][notice]Backing up backup_content completed.
+[2026-04-21 20:32:00][notice]Prepare to backup backup_core files.
+[2026-04-21 20:32:00][notice]Compressing zip file:localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_core.part001.zip index:2915
+[2026-04-21 20:32:07][notice]Compressing zip file:localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_core.part001.zip success. index:2915 file size:14.59 MB
+[2026-04-21 20:32:07][notice]Backing up backup_core completed.
+[2026-04-21 20:32:07][notice]Prepare to backup backup_merge files.
+[2026-04-21 20:32:07][notice]Prepare to zip file. file: localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_themes.zip
+[2026-04-21 20:32:08][notice]Adding zip files completed.localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_all.part001.zip, filesize: 15.26 MB
+[2026-04-21 20:32:08][notice]Prepare to zip file. file: localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_plugin.zip
+[2026-04-21 20:32:12][notice]Adding zip files completed.localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_all.part001.zip, filesize: 70.33 MB
+[2026-04-21 20:32:13][notice]Prepare to zip file. file: localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_uploads.zip
+[2026-04-21 20:32:15][notice]Adding zip files completed.localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_all.part001.zip, filesize: 109.72 MB
+[2026-04-21 20:32:15][notice]Prepare to zip file. file: localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_content.zip
+[2026-04-21 20:32:16][notice]Adding zip files completed.localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_all.part001.zip, filesize: 109.72 MB
+[2026-04-21 20:32:16][notice]Prepare to zip file. file: localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_core.zip
+[2026-04-21 20:32:17][notice]Adding zip files completed.localhost_Zarvan_wpvivid-266f24776d85f_2026-04-21-20-31_backup_all.part001.zip, filesize: 123.88 MB
+[2026-04-21 20:32:19][notice]Backing up backup_merge completed.
+[2026-04-21 20:32:19][notice]Backup completed.

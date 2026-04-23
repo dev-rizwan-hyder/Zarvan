@@ -145,8 +145,321 @@ function zarvan_add_admin_menu()
         'dashicons-admin-settings',
         99
     );
+    
+    // Add COD Orders menu
+    add_menu_page(
+        'COD Orders',
+        'COD Orders',
+        'manage_options',
+        'zarvan_cod_orders',
+        'zarvan_cod_orders_page_callback',
+        'dashicons-cart',
+        98
+    );
 }
 add_action('admin_menu', 'zarvan_add_admin_menu');
+
+/**
+ * COD Orders Management Page Callback
+ */
+function zarvan_cod_orders_page_callback()
+{
+    if (!current_user_can('manage_options')) {
+        wp_die('You do not have permission to access this page');
+    }
+    
+    global $wpdb;
+    $table_name = $wpdb->prefix . 'zarvan_cod_orders';
+    
+    // Handle order status update
+    if (isset($_POST['update_order_status']) && isset($_POST['order_id']) && isset($_POST['_wpnonce'])) {
+        if (wp_verify_nonce($_POST['_wpnonce'], 'zarvan_update_order_status')) {
+            $order_id = sanitize_text_field($_POST['order_id']);
+            $new_status = sanitize_text_field($_POST['order_status']);
+            $allowed_statuses = ['pending', 'processing', 'completed', 'cancelled'];
+            
+            if (in_array($new_status, $allowed_statuses)) {
+                $wpdb->update(
+                    $table_name,
+                    ['order_status' => $new_status],
+                    ['order_id' => $order_id],
+                    ['%s'],
+                    ['%s']
+                );
+                echo '<div class="notice notice-success is-dismissible"><p>Order status updated successfully!</p></div>';
+            }
+        }
+    }
+    
+    // Get filters
+    $search = isset($_GET['search']) ? sanitize_text_field($_GET['search']) : '';
+    $status_filter = isset($_GET['status']) ? sanitize_text_field($_GET['status']) : '';
+    $paged = isset($_GET['paged']) ? max(1, intval($_GET['paged'])) : 1;
+    $per_page = 20;
+    
+    // Build query
+    $where = '1=1';
+    if (!empty($search)) {
+        $search_term = '%' . $wpdb->esc_like($search) . '%';
+        $where .= $wpdb->prepare(" AND (order_id LIKE %s OR email LIKE %s OR phone LIKE %s)", $search_term, $search_term, $search_term);
+    }
+    if (!empty($status_filter)) {
+        $where .= $wpdb->prepare(" AND order_status = %s", $status_filter);
+    }
+    
+    // Get total orders
+    $total = $wpdb->get_var("SELECT COUNT(*) FROM $table_name WHERE $where");
+    
+    // Get orders for current page
+    $offset = ($paged - 1) * $per_page;
+    $orders = $wpdb->get_results("SELECT * FROM $table_name WHERE $where ORDER BY created_at DESC LIMIT $offset, $per_page");
+    
+    $total_pages = ceil($total / $per_page);
+    ?>
+    
+    <div class="wrap">
+        <h1 class="wp-heading-inline">
+            <i class="fa fa-shopping-cart"></i> COD Orders Management
+        </h1>
+        
+        <!-- Filters and Search -->
+        <div style="margin-top: 20px; padding: 15px; background: #f5f5f5; border-radius: 4px;">
+            <form method="GET" action="">
+                <input type="hidden" name="page" value="zarvan_cod_orders">
+                
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end;">
+                    <div>
+                        <label for="search" style="display: block; margin-bottom: 5px; font-weight: bold;">Search</label>
+                        <input type="text" id="search" name="search" placeholder="Order ID, Email, Phone..." value="<?php echo esc_attr($search); ?>" style="padding: 8px; width: 250px; border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                    
+                    <div>
+                        <label for="status" style="display: block; margin-bottom: 5px; font-weight: bold;">Status</label>
+                        <select id="status" name="status" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                            <option value="">All Statuses</option>
+                            <option value="pending" <?php selected($status_filter, 'pending'); ?>>Pending</option>
+                            <option value="processing" <?php selected($status_filter, 'processing'); ?>>Processing</option>
+                            <option value="completed" <?php selected($status_filter, 'completed'); ?>>Completed</option>
+                            <option value="cancelled" <?php selected($status_filter, 'cancelled'); ?>>Cancelled</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="button button-primary">Filter</button>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=zarvan_cod_orders')); ?>" class="button">Clear</a>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Orders Table -->
+        <table class="wp-list-table widefat fixed striped" style="margin-top: 20px;">
+            <thead>
+                <tr>
+                    <th width="12%">Order ID</th>
+                    <th width="15%">Customer</th>
+                    <th width="12%">Email</th>
+                    <th width="10%">Phone</th>
+                    <th width="10%">Total</th>
+                    <th width="10%">Status</th>
+                    <th width="15%">Date</th>
+                    <th width="16%">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if (empty($orders)): ?>
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 30px;">
+                            <p style="color: #999;">No orders found</p>
+                        </td>
+                    </tr>
+                <?php else:
+                    foreach ($orders as $order):
+                        $status_colors = [
+                            'pending' => '#fff3cd',
+                            'processing' => '#d1ecf1',
+                            'completed' => '#d4edda',
+                            'cancelled' => '#f8d7da'
+                        ];
+                        $bg_color = $status_colors[$order->order_status] ?? '#fff';
+                        ?>
+                        <tr>
+                            <td><strong><?php echo esc_html($order->order_id); ?></strong></td>
+                            <td><?php echo esc_html($order->first_name . ' ' . $order->last_name); ?></td>
+                            <td><a href="mailto:<?php echo esc_attr($order->email); ?>"><?php echo esc_html($order->email); ?></a></td>
+                            <td><a href="tel:<?php echo esc_attr($order->phone); ?>"><?php echo esc_html($order->phone); ?></a></td>
+                            <td><strong>Rs<?php echo number_format($order->total, 2); ?></strong></td>
+                            <td>
+                                <span style="background-color: <?php echo esc_attr($bg_color); ?>; padding: 5px 10px; border-radius: 4px; font-weight: bold; text-transform: capitalize;">
+                                    <?php echo esc_html($order->order_status); ?>
+                                </span>
+                            </td>
+                            <td><?php echo esc_html(date('d M Y, H:i', strtotime($order->created_at))); ?></td>
+                            <td>
+                                <button class="button button-small view-order-details" data-order-id="<?php echo esc_attr($order->order_id); ?>" style="margin-right: 5px;">View</button>
+                                <button class="button button-small update-order-status" data-order-id="<?php echo esc_attr($order->order_id); ?>">Update Status</button>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </tbody>
+        </table>
+        
+        <!-- Pagination -->
+        <?php if ($total_pages > 1): ?>
+            <div class="tablenav bottom" style="margin-top: 20px;">
+                <div class="tablenav-pages">
+                    <?php echo paginate_links([
+                        'base' => add_query_arg('paged', '%#%'),
+                        'format' => '',
+                        'prev_text' => '&laquo;',
+                        'next_text' => '&raquo;',
+                        'total' => $total_pages,
+                        'current' => $paged,
+                        'add_args' => array_filter([
+                            'search' => $search ? $search : false,
+                            'status' => $status_filter ? $status_filter : false
+                        ])
+                    ]); ?>
+                </div>
+                <p style="text-align: right; color: #999;">Showing <?php echo min($offset + 1, $total); ?> - <?php echo min($offset + $per_page, $total); ?> of <?php echo $total; ?> orders</p>
+            </div>
+        <?php endif; ?>
+    </div>
+    
+    <!-- Order Details Modal -->
+    <div id="order-details-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 10000; overflow-y: auto;">
+        <div style="background: white; margin: 50px auto; padding: 30px; border-radius: 8px; max-width: 800px; width: 90%;">
+            <button onclick="document.getElementById('order-details-modal').style.display='none'" style="float: right; background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+            <h2>Order Details</h2>
+            <div id="order-details-content" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+    
+    <!-- Update Status Modal -->
+    <div id="update-status-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 10000;">
+        <div style="background: white; margin: 50px auto; padding: 30px; border-radius: 8px; max-width: 600px; width: 90%;">
+            <button onclick="document.getElementById('update-status-modal').style.display='none'" style="float: right; background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+            <h2>Update Order Status</h2>
+            <form method="POST" style="margin-top: 20px;">
+                <input type="hidden" name="order_id" id="update-order-id">
+                <?php wp_nonce_field('zarvan_update_order_status'); ?>
+                
+                <label for="order_status" style="display: block; margin-bottom: 10px; font-weight: bold;">Status</label>
+                <select name="order_status" id="order_status" style="width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+                
+                <button type="submit" name="update_order_status" class="button button-primary">Update Status</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        document.querySelectorAll('.view-order-details').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const orderId = this.dataset.orderId;
+                fetch('<?php echo esc_url(admin_url('admin-ajax.php')); ?>?action=zarvan_get_order_details&order_id=' + orderId)
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.success) {
+                            document.getElementById('order-details-content').innerHTML = data.data;
+                            document.getElementById('order-details-modal').style.display = 'block';
+                        }
+                    });
+            });
+        });
+        
+        document.querySelectorAll('.update-order-status').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.getElementById('update-order-id').value = this.dataset.orderId;
+                document.getElementById('update-status-modal').style.display = 'block';
+            });
+        });
+    </script>
+    <?php
+}
+
+/**
+ * AJAX endpoint to get order details
+ */
+function zarvan_get_order_details()
+{
+    if (!current_user_can('manage_options')) {
+        wp_send_json_error('You do not have permission');
+    }
+    
+    global $wpdb;
+    $table_name = $wpdb->prefix . 'zarvan_cod_orders';
+    $order_id = isset($_GET['order_id']) ? sanitize_text_field($_GET['order_id']) : '';
+    
+    $order = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table_name WHERE order_id = %s", $order_id));
+    
+    if (!$order) {
+        wp_send_json_error('Order not found');
+    }
+    
+    $cart_items = json_decode($order->cart_items, true);
+    
+    $html = '<table style="width: 100%; border-collapse: collapse;">';
+    $html .= '<tr style="background: #f5f5f5; border-bottom: 1px solid #ddd;">';
+    $html .= '<td style="padding: 10px;"><strong>Order ID:</strong></td>';
+    $html .= '<td style="padding: 10px;">' . esc_html($order->order_id) . '</td>';
+    $html .= '</tr>';
+    
+    $html .= '<tr style="border-bottom: 1px solid #ddd;">';
+    $html .= '<td style="padding: 10px;"><strong>Customer:</strong></td>';
+    $html .= '<td style="padding: 10px;">' . esc_html($order->first_name . ' ' . $order->last_name) . '</td>';
+    $html .= '</tr>';
+    
+    $html .= '<tr style="background: #f5f5f5; border-bottom: 1px solid #ddd;">';
+    $html .= '<td style="padding: 10px;"><strong>Email:</strong></td>';
+    $html .= '<td style="padding: 10px;"><a href="mailto:' . esc_attr($order->email) . '">' . esc_html($order->email) . '</a></td>';
+    $html .= '</tr>';
+    
+    $html .= '<tr style="border-bottom: 1px solid #ddd;">';
+    $html .= '<td style="padding: 10px;"><strong>Phone:</strong></td>';
+    $html .= '<td style="padding: 10px;"><a href="tel:' . esc_attr($order->phone) . '">' . esc_html($order->phone) . '</a></td>';
+    $html .= '</tr>';
+    
+    $html .= '<tr style="background: #f5f5f5; border-bottom: 1px solid #ddd;">';
+    $html .= '<td style="padding: 10px;"><strong>Address:</strong></td>';
+    $html .= '<td style="padding: 10px;">' . esc_html($order->address . ', ' . $order->city . ' - ' . $order->postal_code) . '</td>';
+    $html .= '</tr>';
+    
+    $html .= '<tr style="border-bottom: 1px solid #ddd;">';
+    $html .= '<td style="padding: 10px;"><strong>Status:</strong></td>';
+    $html .= '<td style="padding: 10px; text-transform: capitalize;"><strong>' . esc_html($order->order_status) . '</strong></td>';
+    $html .= '</tr>';
+    
+    $html .= '<tr style="background: #f5f5f5; border-bottom: 1px solid #ddd;">';
+    $html .= '<td colspan="2" style="padding: 10px;"><strong>Order Items</strong></td>';
+    $html .= '</tr>';
+    
+    foreach ($cart_items as $item) {
+        $html .= '<tr style="border-bottom: 1px solid #ddd;">';
+        $html .= '<td style="padding: 10px;">' . esc_html($item['product_name']) . ' (x' . intval($item['quantity']) . ')</td>';
+        $html .= '<td style="padding: 10px; text-align: right;">Rs' . number_format($item['line_total'], 2) . '</td>';
+        $html .= '</tr>';
+    }
+    
+    $html .= '<tr style="background: #f9f9f9; border-bottom: 2px solid #333; font-weight: bold;">';
+    $html .= '<td style="padding: 10px;">Total:</td>';
+    $html .= '<td style="padding: 10px; text-align: right;">Rs' . number_format($order->total, 2) . '</td>';
+    $html .= '</tr>';
+    
+    if (!empty($order->order_notes)) {
+        $html .= '<tr style="background: #fffacd; border-bottom: 1px solid #ddd;">';
+        $html .= '<td colspan="2" style="padding: 10px;"><strong>Notes:</strong> ' . nl2br(esc_html($order->order_notes)) . '</td>';
+        $html .= '</tr>';
+    }
+    
+    $html .= '</table>';
+    
+    wp_send_json_success($html);
+}
+add_action('wp_ajax_zarvan_get_order_details', 'zarvan_get_order_details');
 
 function zarvan_flush_page_callback()
 {
@@ -672,6 +985,418 @@ function zarvan_create_confirmation_page()
     flush_rewrite_rules(false);
 }
 add_action('after_switch_theme', 'zarvan_create_confirmation_page');
+
+/**
+ * Create Custom COD Orders Table on Theme Activation
+ */
+function zarvan_create_cod_orders_table()
+{
+    global $wpdb;
+    $table_name = $wpdb->prefix . 'zarvan_cod_orders';
+    $charset_collate = $wpdb->get_charset_collate();
+    
+    // Check if table already exists
+    if ($wpdb->get_var("SHOW TABLES LIKE '$table_name'") == $table_name) {
+        return;
+    }
+    
+    $sql = "CREATE TABLE $table_name (
+        id BIGINT(20) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        order_id VARCHAR(50) NOT NULL UNIQUE,
+        first_name VARCHAR(100) NOT NULL,
+        last_name VARCHAR(100) NOT NULL,
+        email VARCHAR(100) NOT NULL,
+        phone VARCHAR(20) NOT NULL,
+        address VARCHAR(255) NOT NULL,
+        city VARCHAR(100) NOT NULL,
+        postal_code VARCHAR(20) NOT NULL,
+        order_notes LONGTEXT,
+        cart_items LONGTEXT NOT NULL,
+        subtotal DECIMAL(10, 2) NOT NULL,
+        tax DECIMAL(10, 2) DEFAULT 0,
+        shipping DECIMAL(10, 2) DEFAULT 0,
+        total DECIMAL(10, 2) NOT NULL,
+        payment_method VARCHAR(50) DEFAULT 'cod',
+        order_status VARCHAR(50) DEFAULT 'pending',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_order_id (order_id),
+        INDEX idx_email (email),
+        INDEX idx_status (order_status),
+        INDEX idx_created_at (created_at)
+    ) $charset_collate;";
+    
+    require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+    dbDelta($sql);
+}
+add_action('after_switch_theme', 'zarvan_create_cod_orders_table');
+add_action('wp_loaded', 'zarvan_create_cod_orders_table');
+
+/**
+ * Generate Unique Order ID
+ */
+function zarvan_generate_order_id()
+{
+    global $wpdb;
+    $table_name = $wpdb->prefix . 'zarvan_cod_orders';
+    $prefix = 'ORD-';
+    $timestamp = date('Ymd');
+    $random = strtoupper(substr(md5(time() . rand()), 0, 6));
+    $order_id = $prefix . $timestamp . '-' . $random;
+    
+    // Verify it's unique
+    while ($wpdb->get_var($wpdb->prepare("SELECT id FROM $table_name WHERE order_id = %s", $order_id))) {
+        $random = strtoupper(substr(md5(time() . rand()), 0, 6));
+        $order_id = $prefix . $timestamp . '-' . $random;
+    }
+    
+    return $order_id;
+}
+
+/**
+ * Process COD Checkout Form
+ */
+function zarvan_process_cod_checkout()
+{
+    global $wpdb;
+    
+    // Verify nonce
+    if (!isset($_POST['custom_checkout_nonce_field']) || !wp_verify_nonce($_POST['custom_checkout_nonce_field'], 'custom_checkout_nonce')) {
+        wp_send_json_error(['message' => 'Security verification failed']);
+    }
+    
+    // Get form data
+    $first_name = isset($_POST['first_name']) ? sanitize_text_field($_POST['first_name']) : '';
+    $last_name = isset($_POST['last_name']) ? sanitize_text_field($_POST['last_name']) : '';
+    $email = isset($_POST['email']) ? sanitize_email($_POST['email']) : '';
+    $phone = isset($_POST['phone']) ? sanitize_text_field($_POST['phone']) : '';
+    $address = isset($_POST['address']) ? sanitize_text_field($_POST['address']) : '';
+    $city = isset($_POST['city']) ? sanitize_text_field($_POST['city']) : '';
+    $postal_code = isset($_POST['postal_code']) ? sanitize_text_field($_POST['postal_code']) : '';
+    $order_notes = isset($_POST['notes']) ? sanitize_textarea_field($_POST['notes']) : '';
+    $payment_method = isset($_POST['payment_method']) ? sanitize_text_field($_POST['payment_method']) : 'cod';
+    $agree_terms = isset($_POST['agree_terms']) ? sanitize_text_field($_POST['agree_terms']) : '';
+    
+    // Validate required fields
+    if (empty($first_name) || empty($last_name) || empty($email) || empty($phone) || 
+        empty($address) || empty($city) || empty($postal_code) || empty($agree_terms)) {
+        wp_send_json_error(['message' => 'Please fill in all required fields']);
+    }
+    
+    // Validate email
+    if (!is_email($email)) {
+        wp_send_json_error(['message' => 'Please enter a valid email address']);
+    }
+    
+    // Get cart data
+    if (!WC()->cart || WC()->cart->is_empty()) {
+        wp_send_json_error(['message' => 'Your cart is empty']);
+    }
+    
+    // Prepare cart items data
+    $cart_items = [];
+    $cart_subtotal = 0;
+    
+    foreach (WC()->cart->get_cart() as $cart_item_key => $cart_item) {
+        $_product = $cart_item['data'];
+        $quantity = $cart_item['quantity'];
+        $product_id = $_product->get_id();
+        $product_name = $_product->get_name();
+        $product_price = $_product->get_price();
+        $line_total = $quantity * $product_price;
+        
+        $cart_items[] = [
+            'product_id' => $product_id,
+            'product_name' => $product_name,
+            'quantity' => $quantity,
+            'price' => $product_price,
+            'line_total' => $line_total
+        ];
+        
+        $cart_subtotal += $line_total;
+    }
+    
+    // Calculate totals
+    $tax = WC()->cart->get_cart_tax();
+    $shipping = WC()->cart->get_shipping_total();
+    $total = WC()->cart->get_total() ? floatval(WC()->cart->get_total(false)) : ($cart_subtotal + $tax + $shipping);
+    
+    // Generate unique order ID
+    $order_id = zarvan_generate_order_id();
+    
+    // Prepare table name
+    $table_name = $wpdb->prefix . 'zarvan_cod_orders';
+    
+    // Insert into database
+    $inserted = $wpdb->insert(
+        $table_name,
+        [
+            'order_id' => $order_id,
+            'first_name' => $first_name,
+            'last_name' => $last_name,
+            'email' => $email,
+            'phone' => $phone,
+            'address' => $address,
+            'city' => $city,
+            'postal_code' => $postal_code,
+            'order_notes' => $order_notes,
+            'cart_items' => json_encode($cart_items),
+            'subtotal' => $cart_subtotal,
+            'tax' => $tax,
+            'shipping' => $shipping,
+            'total' => $total,
+            'payment_method' => $payment_method,
+            'order_status' => 'pending'
+        ],
+        [
+            '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s',
+            '%f', '%f', '%f', '%f', '%s', '%s'
+        ]
+    );
+    
+    if ($inserted) {
+        // Send admin email notification
+        zarvan_send_cod_order_notification($order_id, $first_name, $last_name, $email, $phone, $address, $city, $postal_code, $cart_items, $total);
+        
+        // Clear cart
+        WC()->cart->empty_cart();
+        
+        // Return success with order ID
+        wp_send_json_success([
+            'message' => 'Order placed successfully!',
+            'order_id' => $order_id,
+            'redirect_url' => home_url('/order-confirmation/?order_id=' . urlencode($order_id))
+        ]);
+    } else {
+        wp_send_json_error(['message' => 'Failed to process order. Please try again.']);
+    }
+}
+add_action('wp_ajax_zarvan_process_cod_checkout', 'zarvan_process_cod_checkout');
+add_action('wp_ajax_nopriv_zarvan_process_cod_checkout', 'zarvan_process_cod_checkout');
+
+/**
+ * Send COD Order Notification Email to Admin
+ */
+function zarvan_send_cod_order_notification($order_id, $first_name, $last_name, $email, $phone, $address, $city, $postal_code, $cart_items, $total)
+{
+    $admin_email = get_option('admin_email');
+    $site_name = get_bloginfo('name');
+    
+    $subject = "New COD Order - $order_id - $site_name";
+    
+    $email_content = "
+    <html>
+        <body style='font-family: Arial, sans-serif; color: #333;'>
+            <div style='max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px;'>
+                <h2 style='color: #C04D1B; border-bottom: 3px solid #C04D1B; padding-bottom: 10px;'>New Cash on Delivery Order Received</h2>
+                
+                <h3 style='color: #333; margin-top: 20px;'>Order Details</h3>
+                <table style='width: 100%; border-collapse: collapse;'>
+                    <tr style='background-color: #f9f9f9;'>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><strong>Order ID:</strong></td>
+                        <td style='padding: 10px; border: 1px solid #ddd;'>$order_id</td>
+                    </tr>
+                    <tr style='background-color: #fff;'>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><strong>Order Date:</strong></td>
+                        <td style='padding: 10px; border: 1px solid #ddd;'>" . date('Y-m-d H:i:s') . "</td>
+                    </tr>
+                    <tr style='background-color: #f9f9f9;'>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><strong>Status:</strong></td>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><span style='background-color: #fff3cd; color: #856404; padding: 5px 10px; border-radius: 4px;'>Pending</span></td>
+                    </tr>
+                </table>
+                
+                <h3 style='color: #333; margin-top: 20px;'>Customer Information</h3>
+                <table style='width: 100%; border-collapse: collapse;'>
+                    <tr style='background-color: #f9f9f9;'>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><strong>Name:</strong></td>
+                        <td style='padding: 10px; border: 1px solid #ddd;'>$first_name $last_name</td>
+                    </tr>
+                    <tr style='background-color: #fff;'>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><strong>Email:</strong></td>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><a href='mailto:$email'>$email</a></td>
+                    </tr>
+                    <tr style='background-color: #f9f9f9;'>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><strong>Phone:</strong></td>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><a href='tel:$phone'>$phone</a></td>
+                    </tr>
+                    <tr style='background-color: #fff;'>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><strong>Delivery Address:</strong></td>
+                        <td style='padding: 10px; border: 1px solid #ddd;'>$address, $city - $postal_code</td>
+                    </tr>
+                </table>
+                
+                <h3 style='color: #333; margin-top: 20px;'>Order Items</h3>
+                <table style='width: 100%; border-collapse: collapse;'>
+                    <thead>
+                        <tr style='background-color: #C04D1B; color: white;'>
+                            <th style='padding: 10px; border: 1px solid #ddd; text-align: left;'>Product Name</th>
+                            <th style='padding: 10px; border: 1px solid #ddd; text-align: center;'>Quantity</th>
+                            <th style='padding: 10px; border: 1px solid #ddd; text-align: right;'>Price</th>
+                            <th style='padding: 10px; border: 1px solid #ddd; text-align: right;'>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>";
+    
+    foreach ($cart_items as $item) {
+        $email_content .= "
+                        <tr style='background-color: #f9f9f9;'>
+                            <td style='padding: 10px; border: 1px solid #ddd;'>" . esc_html($item['product_name']) . "</td>
+                            <td style='padding: 10px; border: 1px solid #ddd; text-align: center;'>" . $item['quantity'] . "</td>
+                            <td style='padding: 10px; border: 1px solid #ddd; text-align: right;'>Rs" . number_format($item['price'], 2) . "</td>
+                            <td style='padding: 10px; border: 1px solid #ddd; text-align: right;'>Rs" . number_format($item['line_total'], 2) . "</td>
+                        </tr>";
+    }
+    
+    $email_content .= "
+                    </tbody>
+                </table>
+                
+                <div style='background-color: #f9f9f9; padding: 15px; margin-top: 20px; border-radius: 4px;'>
+                    <div style='display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;'>
+                        <span><strong>Total Order Value:</strong></span>
+                        <span><strong>Rs" . number_format($total, 2) . "</strong></span>
+                    </div>
+                    <div style='display: flex; justify-content: space-between; font-size: 14px;'>
+                        <span><strong>Payment Method:</strong></span>
+                        <span><strong>Cash on Delivery (COD)</strong></span>
+                    </div>
+                </div>
+                
+                <div style='margin-top: 20px; padding: 15px; background-color: #e8f4f8; border-left: 4px solid #0073aa; border-radius: 4px;'>
+                    <p style='margin: 0; color: #0073aa;'><strong>Action Required:</strong></p>
+                    <p style='margin: 10px 0 0 0; color: #333;'>Please verify the order and prepare for delivery. Contact the customer if needed.</p>
+                </div>
+                
+                <hr style='margin: 20px 0; border: none; border-top: 1px solid #ddd;'>
+                <p style='text-align: center; color: #666; font-size: 12px;'>
+                    This is an automated email from $site_name. Please do not reply to this email.
+                </p>
+            </div>
+        </body>
+    </html>";
+    
+    // Set headers for HTML email
+    $headers = ['Content-Type: text/html; charset=UTF-8'];
+    
+    // Send email
+    wp_mail($admin_email, $subject, $email_content, $headers);
+    
+    // Also send customer confirmation email
+    zarvan_send_customer_order_confirmation($email, $first_name, $order_id, $cart_items, $total);
+}
+
+/**
+ * Send Customer Order Confirmation Email
+ */
+function zarvan_send_customer_order_confirmation($customer_email, $customer_name, $order_id, $cart_items, $total)
+{
+    $site_name = get_bloginfo('name');
+    $admin_email = get_option('admin_email');
+    
+    $subject = "Order Confirmation - $order_id - $site_name";
+    
+    $email_content = "
+    <html>
+        <body style='font-family: Arial, sans-serif; color: #333;'>
+            <div style='max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px;'>
+                <h2 style='color: #C04D1B; border-bottom: 3px solid #C04D1B; padding-bottom: 10px;'>Order Confirmed!</h2>
+                <p style='font-size: 16px; margin: 20px 0;'>Hello <strong>$customer_name</strong>,</p>
+                <p style='font-size: 14px; margin: 15px 0;'>Thank you for your order! We've received your order and it will be delivered to your address via Cash on Delivery (COD).</p>
+                
+                <h3 style='color: #333; margin-top: 20px;'>Order Summary</h3>
+                <table style='width: 100%; border-collapse: collapse; margin-bottom: 20px;'>
+                    <tr style='background-color: #f9f9f9;'>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><strong>Order ID:</strong></td>
+                        <td style='padding: 10px; border: 1px solid #ddd;'>$order_id</td>
+                    </tr>
+                    <tr style='background-color: #fff;'>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><strong>Order Date:</strong></td>
+                        <td style='padding: 10px; border: 1px solid #ddd;'>" . date('Y-m-d H:i:s') . "</td>
+                    </tr>
+                    <tr style='background-color: #f9f9f9;'>
+                        <td style='padding: 10px; border: 1px solid #ddd;'><strong>Payment Method:</strong></td>
+                        <td style='padding: 10px; border: 1px solid #ddd;'>Cash on Delivery</td>
+                    </tr>
+                </table>
+                
+                <h3 style='color: #333; margin-top: 20px;'>Items Ordered</h3>
+                <table style='width: 100%; border-collapse: collapse; margin-bottom: 20px;'>
+                    <thead>
+                        <tr style='background-color: #C04D1B; color: white;'>
+                            <th style='padding: 10px; border: 1px solid #ddd; text-align: left;'>Product</th>
+                            <th style='padding: 10px; border: 1px solid #ddd; text-align: center;'>Quantity</th>
+                            <th style='padding: 10px; border: 1px solid #ddd; text-align: right;'>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>";
+    
+    foreach ($cart_items as $item) {
+        $email_content .= "
+                        <tr style='background-color: #f9f9f9;'>
+                            <td style='padding: 10px; border: 1px solid #ddd;'>" . esc_html($item['product_name']) . "</td>
+                            <td style='padding: 10px; border: 1px solid #ddd; text-align: center;'>" . $item['quantity'] . "</td>
+                            <td style='padding: 10px; border: 1px solid #ddd; text-align: right;'>Rs" . number_format($item['line_total'], 2) . "</td>
+                        </tr>";
+    }
+    
+    $email_content .= "
+                    </tbody>
+                </table>
+                
+                <div style='background-color: #f0f0f0; padding: 15px; border-radius: 4px; text-align: right;'>
+                    <h3 style='color: #C04D1B; margin: 0 0 10px 0;'>Order Total: Rs" . number_format($total, 2) . "</h3>
+                </div>
+                
+                <div style='margin-top: 20px; padding: 15px; background-color: #d4edda; border-left: 4px solid #28a745; border-radius: 4px;'>
+                    <p style='margin: 0; color: #155724;'><strong>✓ Next Steps:</strong></p>
+                    <ul style='margin: 10px 0 0 20px; color: #155724;'>
+                        <li>Our team will contact you shortly to confirm delivery details</li>
+                        <li>You can track your order status from your account</li>
+                        <li>Payment will be collected at the time of delivery</li>
+                    </ul>
+                </div>
+                
+                <hr style='margin: 20px 0; border: none; border-top: 1px solid #ddd;'>
+                <p style='text-align: center; color: #666; font-size: 12px;'>
+                    If you have any questions, please contact us at <a href='mailto:$admin_email'>$admin_email</a>
+                </p>
+                <p style='text-align: center; color: #999; font-size: 12px; margin: 10px 0 0 0;'>
+                    Thank you for shopping with $site_name!
+                </p>
+            </div>
+        </body>
+    </html>";
+    
+    $headers = ['Content-Type: text/html; charset=UTF-8'];
+    wp_mail($customer_email, $subject, $email_content, $headers);
+}
+
+/**
+ * Create Order Confirmation Page Template
+ */
+function zarvan_create_order_confirmation_page()
+{
+    $confirmation_page = get_page_by_path('order-confirmation');
+    
+    if (!$confirmation_page) {
+        $page_data = array(
+            'post_type'    => 'page',
+            'post_title'   => 'Order Confirmation',
+            'post_name'    => 'order-confirmation',
+            'post_status'  => 'publish',
+            'post_content' => 'Your order has been placed successfully!',
+        );
+        
+        $page_id = wp_insert_post($page_data);
+        
+        if ($page_id && !is_wp_error($page_id)) {
+            update_post_meta($page_id, '_wp_page_template', 'page-order-confirmation.php');
+        }
+    }
+}
+add_action('after_switch_theme', 'zarvan_create_order_confirmation_page');
+add_action('wp_loaded', 'zarvan_create_order_confirmation_page');
 
 
 
